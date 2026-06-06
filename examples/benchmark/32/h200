@@ -1,0 +1,756 @@
+
+                   [-*-   V 1.0    -*-]
+[Python-based Plane-Wave Density Functional Theory Solver]
+ ____         ____         ____         ____         ____
+(    \       /    \       /    \       /    \       /    )     
+|  ####################################################  |
+(__#_/       \____/       \____/       \____/       \_#__)        
+   #  ____         ______        ______  _____ _____  #
+   # |  _ \ _   _ |  _ \ \      / /  _ \|  ___|_   _| #
+   # | |_) | | | || |_) \ \ /\ / /| | | | |__   | |   #
+   G |  __/| |_| ||  __/ \ V  V / | |_| |  __|  | |   J
+   # | |    \__, || |     \_/\_/  |____/| |     | |   #
+   # |_|    |___/ |./                   |./     |./   #   
+ __#_         ____         ____         ____         _#__
+(  # \       /    \       /    \       /    \       / #  )  
+|  ####################################################  |
+(____/       \____/       \____/       \____/       \____)
+
+    
+
+#######################################################
+#####              Basic Information              #####
+#######################################################
+
+-------------------------------------------------------
+print the kss information ...
+DETAIL_LEVEL         = 2
+ISSCIPY              = 1
+ISPYFFTW             = 0
+ISCUPY               = 1
+ISNUMBA              = 0
+NUMBA_SET            = {'parallel': 1, 'cache': 0, 'nogil': 1}
+FFT_OVERWRITE        = 0
+ISDEEPCOPY           = -1
+KSLOG_FILENAME       = None
+KSLOG_FILENAME_TYPE  = 2
+KSLOG_WRITE_TYPE     = w
+KSLOG_PATH           = 1
+ISTQDM               = 0
+KSROOTPATH           = None
+MANUAL_CUPY_FREE     = 1
+UNIFY_FFT_3D         = 1
+
+-------------------------------------------------------
+print the Setksopt information ...
+eigmethod                      = davidson_qe
+maxscfiter                     = 100
+maxcgiter                      = 30
+maxphiiter                     = 100
+scftol                         = 1e-07
+cgtol                          = 1e-08
+cgtol_dynamic                  = 1
+phitol                         = 1e-05
+what2mix                       = rho
+mixtype                        = broyden3
+mixdim                         = 99
+betamix                        = 0.7
+brank                          = 8
+degree                         = 10
+force                          = False
+laninter                       = 1
+davsteps                       = 5
+david_ndim                     = 2
+ppcg_block_size                = 2
+ppcg_init_steps                = 3
+maxkeriter                     = 0
+maxkertol                      = 0.0001
+exxmethod                      = ace
+x_gamma_extrapolation          = False
+isdf_get_ips                   = kmeans
+isdf_rank                      = None
+isdf_weight                    = sm
+isdf_power                     = 2
+isdf_seed                      = 0
+isdf_fix_ips                   = True
+output_den_wfn                 = False
+restart_den_wfn                = False
+save_formot                    = save
+maxioniter                     = 0
+ion_temperature                = 300
+restart_md                     = False
+output_velocity                = False
+output_position                = False
+ion_move                       = vv
+ion_thermostat                 = none
+nhc_nchain                     = 4
+md_time_step                   = 1
+md_relax_time                  = 50
+md_extrapolation_obj           = rho
+md_extrapolation_type          = aspc3
+
+-------------------------------------------------------
+print the Atom information ...
+symbol               = Si
+anum                 = 14
+amass                = 28.086
+venum                = 4
+
+-------------------------------------------------------
+print the Ggrid information ... (ecutwfc or ecutrho)
+ecut                 = 30
+ng                   = 33817
+
+-------------------------------------------------------
+print the Ggrid information ... (ecutwfc or ecutrho)
+ecut                 = 120
+ng                   = 271575
+
+-------------------------------------------------------
+print the Molecule information ...
+name                 = Si32
+natom                = 32
+supercell            =
+[[10.2625  0.      0.    ]
+ [ 0.     20.525   0.    ]
+ [ 0.      0.     20.525 ]]
+xyzlist              = [[ 0.        0.        0.      ]
+ [ 0.        5.13125   5.13125 ]
+ [ 5.13125   0.        5.13125 ]
+ [ 5.13125   5.13125   0.      ]
+ [ 7.696875  2.565625  7.696875]
+ [ 2.565625  2.565625  2.565625]
+ [ 2.565625  7.696875  7.696875]
+ [ 7.696875  7.696875  2.565625]
+ [ 0.        0.       10.2625  ]
+ [ 0.        5.13125  15.39375 ]
+ [ 5.13125   0.       15.39375 ]
+ [ 5.13125   5.13125  10.2625  ]
+ [ 7.696875  2.565625 17.959375]
+ [ 2.565625  2.565625 12.828125]
+ [ 2.565625  7.696875 17.959375]
+ [ 7.696875  7.696875 12.828125]
+ [ 0.       10.2625   10.2625  ]
+ [ 0.       15.39375  15.39375 ]
+ [ 5.13125  10.2625   15.39375 ]
+ [ 5.13125  15.39375  10.2625  ]
+ [ 7.696875 12.828125 17.959375]
+ [ 2.565625 12.828125 12.828125]
+ [ 2.565625 17.959375 17.959375]
+ [ 7.696875 17.959375 12.828125]
+ [ 0.       10.2625    0.      ]
+ [ 0.       15.39375   5.13125 ]
+ [ 5.13125  10.2625    5.13125 ]
+ [ 5.13125  15.39375   0.      ]
+ [ 7.696875 12.828125  7.696875]
+ [ 2.565625 12.828125  2.565625]
+ [ 2.565625 17.959375  7.696875]
+ [ 7.696875 17.959375  2.565625]]
+ecutwfc              = 30
+funct                = HSE06
+temperature          = 0.0
+n1                   = 51
+n2                   = 102
+n3                   = 102
+nr                   = 530604
+ng                   = 33817
+ecutrho              = 120
+nspin                = 1
+nel                  = 128
+ppfinfo              =
+[None, None]
+
+#######################################################
+#####                SCF Calculate                #####
+#######################################################
+The pseudopotential for Si is loaded from /public/home/gaojun/soft/pypwdft/26.03.16/ppdata/default/Si_ONCV_PBE-1.1.upf
+
+-------------------------------------------------------
+print the Ppvariable information ...
+ppfunct              = PBE
+vlocg.shape          = (271575, 1); vlocg.dtype          = float64
+rhog.shape           = (271575, 1); rhog.dtype           = float64
+venums.shape         = (1, 1); venums.dtype         = float64
+
+!!! Time for setup Ppvariable is  0.6809 s
+
+Regular Hybrid SCF with PBE for Initialization
+
+Memory occupied by Ham.vnlmat is   132.10 MB complex128 (33817, 256)
+
+Memory monitoring for getvnl end ...
+Current CPU used :   535.83 MB
+Current GPU used :   162.04 MB
+Total GPU used   :   162.27 MB
+
+
+Memory occupied by X0.psi is    33.02 MB complex128 (33817, 64)
+
+Memory monitoring for genX0 end ...
+Current CPU used :   593.25 MB
+Current GPU used :   219.62 MB
+Total GPU used   :   219.84 MB
+
+
+Beging SCF calculation for Si32 ...
+
+***********************************
+SCF iter 1
+eigtol =  1.0000e-08
+!!! Time for DAVIDSON_QE_GPU initialization is 0.0374 s
+The 1th try
+The 2th try
+!!! Time for DAVIDSON_QE_GPU is 1.0303 s
+Rel Rho Err     =  4.85348480e-01
+! Using BROYDEN3 mixing 1th
+Total Energy    = -126.0518460875181
+
+***********************************
+SCF iter 2
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.2823 s
+Rel Rho Err     =  1.77393270e-02
+! Using BROYDEN3 mixing 2th
+Total Energy    = -126.0188281603299
+
+***********************************
+SCF iter 3
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.1688 s
+Rel Rho Err     =  4.53726377e-04
+! Using BROYDEN3 mixing 3th
+Total Energy    = -126.0195868293343
+
+***********************************
+SCF iter 4
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.1092 s
+Rel Rho Err     =  1.47899860e-06
+! Using BROYDEN3 mixing 4th
+Total Energy    = -126.0196214768559
+
+***********************************
+SCF iter 5
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0794 s
+Rel Rho Err     =  2.92846340e-06
+! Using BROYDEN3 mixing 5th
+Total Energy    = -126.0196229096892
+
+***********************************
+SCF iter 6
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0580 s
+Rel Rho Err     =  2.96587590e-07
+! Using BROYDEN3 mixing 6th
+Total Energy    = -126.0196222932231
+
+***********************************
+SCF iter 7
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0509 s
+Rel Rho Err     =  5.89386337e-09
+! Using BROYDEN3 mixing 7th
+Total Energy    = -126.0196223502159
+
+Convergence is reached in 7 steps!
+
+!!! NUM_THREADS for numpy/scipy/pyfftw : 1
+
+!!! Time for scfinit is  0.8250 s  26.9365 %
+
+!!! Time for getEewald is  0.0527 s  1.7217 %
+
+!!! Time for getVxc is  0.1222 s  3.9901 %
+
+!!! Time for dot in kseigs is  0.1332 s  4.3486 %
+
+!!! Time for fft/ifft is  1.0575 s  34.5285 %
+
+!!! Time for kseigs[DAVIDSON_QE_GPU] is  1.7790 s  58.0856 %
+
+!!! Time for kseigs[DAVIDSON_QE_GPU] each step is  0.2541 s 
+
+!!! Time for scf0 is  3.0626 s
+
+!!! Cputime for scf0 is  2.6555 s
+
+Etot           [Hartree] = -1.2601962235022e+02
+Entropy        [Hartree] =  0.0000000000000e+00
+Ekin           [Hartree] =  5.7902693396094e+00
+Eewald         [Hartree] = -1.3437469420779e+02
+Ealphat        [Hartree] =  0.0000000000000e+00
+Ecor           [Hartree] =  3.2143906636126e+01
+Ehart          [Hartree] =  9.0522300454359e+00
+Exc            [Hartree] = -3.8631334163600e+01
+Eone-electron  [Hartree] =  3.7934175975735e+01
+-----------------------------------------------
+||HX-XD||_F              =  2.4073244719019e-04
+Etot                [Ry] = -2.5203924470043e+02
+Entropy             [Ry] =  0.0000000000000e+00
+Ekin                [Ry] =  1.1580538679219e+01
+Eewald              [Ry] = -2.6874938841557e+02
+Ealphat             [Ry] =  0.0000000000000e+00
+Ecor                [Ry] =  6.4287813272252e+01
+Ehart               [Ry] =  1.8104460090872e+01
+Exc                 [Ry] = -7.7262668327200e+01
+Eone-electron       [Ry] =  7.5868351951471e+01
+
+Memory monitoring for scf_inner end ...
+Current CPU used :   697.86 MB
+Current GPU used :   125.25 MB
+Total GPU used   :   137.32 MB
+
+Max GPU usage for scf_inner/scf_outer is   463.55 MB
+
+!!! Time for constructing ACE operator is  1.2444 s
+
+Beging Hybrid SCF calculation for Si32 ...
+
+===================================
+Phi iter 1
+
+Memory occupied by Ham.vnlmat is   132.10 MB complex128 (33817, 256)
+
+Memory monitoring for getvnl end ...
+Current CPU used :   703.83 MB
+Current GPU used :   269.87 MB
+Total GPU used   :   281.78 MB
+
+!!! Time for pbexsrV-CuPy is  0.0758 s
+!!! Time for getVxc is  0.0956 s
+
+Memory occupied by X0.psi is    33.02 MB complex128 (33817, 64)
+
+Memory monitoring for genX0 end ...
+Current CPU used :   706.10 MB
+Current GPU used :   286.07 MB
+Total GPU used   :   293.92 MB
+
+
+Beging SCF calculation for Si32 ...
+
+***********************************
+SCF iter 1
+eigtol =  1.0000e-08
+!!! Time for DAVIDSON_QE_GPU initialization is 0.0158 s
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.2833 s
+Rel Rho Err     =  5.50782722e-01
+! Using BROYDEN3 mixing 1th
+!!! Time for pbexsrV-CuPy is  0.0611 s
+!!! Time for getVxc is  0.0729 s
+Total Energy    = -126.1425492075244
+
+***********************************
+SCF iter 2
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.2699 s
+Rel Rho Err     =  1.59823219e-02
+! Using BROYDEN3 mixing 2th
+!!! Time for pbexsrV-CuPy is  0.0612 s
+!!! Time for getVxc is  0.0735 s
+Total Energy    = -126.1084045114504
+
+***********************************
+SCF iter 3
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.1567 s
+Rel Rho Err     =  4.19304420e-04
+! Using BROYDEN3 mixing 3th
+!!! Time for pbexsrV-CuPy is  0.0612 s
+!!! Time for getVxc is  0.0735 s
+Total Energy    = -126.1095217402156
+
+***********************************
+SCF iter 4
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.1071 s
+Rel Rho Err     =  4.30707993e-06
+! Using BROYDEN3 mixing 4th
+!!! Time for pbexsrV-CuPy is  0.0627 s
+!!! Time for getVxc is  0.0755 s
+Total Energy    = -126.1093888397670
+
+***********************************
+SCF iter 5
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0710 s
+Rel Rho Err     =  4.60484096e-07
+! Using BROYDEN3 mixing 5th
+!!! Time for pbexsrV-CuPy is  0.0612 s
+!!! Time for getVxc is  0.0734 s
+Total Energy    = -126.1093760388426
+
+***********************************
+SCF iter 6
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0637 s
+Rel Rho Err     =  6.99766732e-07
+! Using BROYDEN3 mixing 6th
+!!! Time for pbexsrV-CuPy is  0.0612 s
+!!! Time for getVxc is  0.0731 s
+Total Energy    = -126.1093674020948
+
+***********************************
+SCF iter 7
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0515 s
+Rel Rho Err     =  3.40183597e-08
+! Using BROYDEN3 mixing 7th
+!!! Time for pbexsrV-CuPy is  0.0616 s
+!!! Time for getVxc is  0.0737 s
+Total Energy    = -126.1093609195232
+
+Convergence is reached in 7 steps!
+
+!!! NUM_THREADS for numpy/scipy/pyfftw : 1
+
+!!! Time for scfinit is  0.1510 s  7.4177 %
+
+!!! Time for getEewald is  0.0198 s  0.9720 %
+
+!!! Time for getVxc is  0.6112 s  30.0254 %
+
+!!! Time for dot in kseigs is  0.0781 s  3.8388 %
+
+!!! Time for fft/ifft is  0.4741 s  23.2920 %
+
+!!! Time for kseigs[DAVIDSON_QE_GPU] is  1.0031 s  49.2819 %
+
+!!! Time for kseigs[DAVIDSON_QE_GPU] each step is  0.1433 s 
+
+!!! Time for scf0 is  2.0355 s
+
+!!! Cputime for scf0 is  2.0169 s
+
+Etot           [Hartree] = -1.2610936091952e+02
+Entropy        [Hartree] =  0.0000000000000e+00
+Ekin           [Hartree] =  1.5687212184329e+00
+Eewald         [Hartree] = -1.3437469420779e+02
+Ealphat        [Hartree] =  0.0000000000000e+00
+Ecor           [Hartree] =  2.2884504466956e+01
+Ehart          [Hartree] =  9.0583538032473e+00
+Exc            [Hartree] = -3.1990515761320e+01
+Eone-electron  [Hartree] =  2.4453225685388e+01
+-----------------------------------------------
+||HX-XD||_F              =  1.4587329130450e-04
+Etot                [Ry] = -2.5221872183905e+02
+Entropy             [Ry] =  0.0000000000000e+00
+Ekin                [Ry] =  3.1374424368658e+00
+Eewald              [Ry] = -2.6874938841557e+02
+Ealphat             [Ry] =  0.0000000000000e+00
+Ecor                [Ry] =  4.5769008933911e+01
+Ehart               [Ry] =  1.8116707606495e+01
+Exc                 [Ry] = -6.3981031522640e+01
+Eone-electron       [Ry] =  4.8906451370777e+01
+
+Memory monitoring for scf_inner end ...
+Current CPU used :   706.16 MB
+Current GPU used :   190.93 MB
+Total GPU used   :   215.03 MB
+
+Max GPU usage for scf_inner/scf_outer is   729.00 MB
+
+!!! Time for constructing ACE operator is  1.2438 s
+
+!!! Time for 1th scf_outer is  3.2842 s
+-----------------------------------------------
+Additional hybrid functional information ...
+Etot           [Hartree] = -1.2612239404195e+02
+Efock          [Hartree] = -6.7573026833765e+00
+Etot                [Ry] = -2.5224478808390e+02
+Efock               [Ry] = -1.3514605366753e+01
+dfock                    =  3.8292236521542e-03
+
+===================================
+Phi iter 2
+
+Memory occupied by Ham.vnlmat is   132.10 MB complex128 (33817, 256)
+
+Memory monitoring for getvnl end ...
+Current CPU used :   706.16 MB
+Current GPU used :   273.92 MB
+Total GPU used   :   293.76 MB
+
+!!! Time for pbexsrV-CuPy is  0.0613 s
+!!! Time for getVxc is  0.0758 s
+
+Memory occupied by X0.psi is    33.02 MB complex128 (33817, 64)
+
+Memory monitoring for genX0 end ...
+Current CPU used :   706.16 MB
+Current GPU used :   286.07 MB
+Total GPU used   :   297.71 MB
+
+
+Beging SCF calculation for Si32 ...
+
+***********************************
+SCF iter 1
+eigtol =  1.0000e-08
+!!! Time for DAVIDSON_QE_GPU initialization is 0.0158 s
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.1707 s
+Rel Rho Err     =  4.74143411e-05
+! Using BROYDEN3 mixing 1th
+!!! Time for pbexsrV-CuPy is  0.0612 s
+!!! Time for getVxc is  0.0730 s
+Total Energy    = -126.1189962052775
+
+***********************************
+SCF iter 2
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0801 s
+Rel Rho Err     =  3.11156658e-06
+! Using BROYDEN3 mixing 2th
+!!! Time for pbexsrV-CuPy is  0.0610 s
+!!! Time for getVxc is  0.0733 s
+Total Energy    = -126.1192355256735
+
+***********************************
+SCF iter 3
+eigtol =  1.0000e-08
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0726 s
+Rel Rho Err     =  4.83664736e-06
+! Using BROYDEN3 mixing 3th
+!!! Time for pbexsrV-CuPy is  0.0609 s
+!!! Time for getVxc is  0.0734 s
+Total Energy    = -126.1192913930303
+
+***********************************
+SCF iter 4
+eigtol =  2.8903e-09
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0852 s
+Rel Rho Err     =  9.67277609e-08
+! Using BROYDEN3 mixing 4th
+!!! Time for pbexsrV-CuPy is  0.0613 s
+!!! Time for getVxc is  0.0738 s
+Total Energy    = -126.1192848539879
+
+Convergence is reached in 4 steps!
+
+!!! NUM_THREADS for numpy/scipy/pyfftw : 1
+
+!!! Time for scfinit is  0.1293 s  12.2068 %
+
+!!! Time for getEewald is  0.0195 s  1.8426 %
+
+!!! Time for getVxc is  0.3693 s  34.8618 %
+
+!!! Time for dot in kseigs is  0.0320 s  3.0242 %
+
+!!! Time for fft/ifft is  0.2107 s  19.8913 %
+
+!!! Time for kseigs[DAVIDSON_QE_GPU] is  0.4085 s  38.5602 %
+
+!!! Time for kseigs[DAVIDSON_QE_GPU] each step is  0.1021 s 
+
+!!! Time for scf0 is  1.0593 s
+
+!!! Cputime for scf0 is  1.0553 s
+
+Etot           [Hartree] = -1.2611928485399e+02
+Entropy        [Hartree] =  0.0000000000000e+00
+Ekin           [Hartree] =  1.5617153609487e+00
+Eewald         [Hartree] = -1.3437469420779e+02
+Ealphat        [Hartree] =  0.0000000000000e+00
+Ecor           [Hartree] =  2.2851762909893e+01
+Ehart          [Hartree] =  9.0792113391108e+00
+Exc            [Hartree] = -3.1997620383984e+01
+Eone-electron  [Hartree] =  2.4413478270842e+01
+-----------------------------------------------
+||HX-XD||_F              =  1.2521838559396e-04
+Etot                [Ry] = -2.5223856970798e+02
+Entropy             [Ry] =  0.0000000000000e+00
+Ekin                [Ry] =  3.1234307218974e+00
+Eewald              [Ry] = -2.6874938841557e+02
+Ealphat             [Ry] =  0.0000000000000e+00
+Ecor                [Ry] =  4.5703525819786e+01
+Ehart               [Ry] =  1.8158422678222e+01
+Exc                 [Ry] = -6.3995240767968e+01
+Eone-electron       [Ry] =  4.8826956541683e+01
+
+Memory monitoring for scf_inner end ...
+Current CPU used :   706.18 MB
+Current GPU used :   194.98 MB
+Total GPU used   :   206.10 MB
+
+Max GPU usage for scf_inner/scf_outer is   729.00 MB
+
+!!! Time for constructing ACE operator is  1.2361 s
+
+!!! Time for 2th scf_outer is  2.3004 s
+-----------------------------------------------
+Additional hybrid functional information ...
+Etot           [Hartree] = -1.2612238771609e+02
+Efock          [Hartree] = -6.7634429899311e+00
+Etot                [Ry] = -2.5224477543218e+02
+Efock               [Ry] = -1.3526885979862e+01
+dfock                    =  1.3083529231039e-04
+
+===================================
+Phi iter 3
+
+Memory occupied by Ham.vnlmat is   132.10 MB complex128 (33817, 256)
+
+Memory monitoring for getvnl end ...
+Current CPU used :   706.18 MB
+Current GPU used :   273.92 MB
+Total GPU used   :   289.71 MB
+
+!!! Time for pbexsrV-CuPy is  0.0614 s
+!!! Time for getVxc is  0.0730 s
+
+Memory occupied by X0.psi is    33.02 MB complex128 (33817, 64)
+
+Memory monitoring for genX0 end ...
+Current CPU used :   706.18 MB
+Current GPU used :   286.07 MB
+Total GPU used   :   297.71 MB
+
+
+Beging SCF calculation for Si32 ...
+
+***********************************
+SCF iter 1
+eigtol =  2.8903e-09
+!!! Time for DAVIDSON_QE_GPU initialization is 0.0158 s
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.1292 s
+Rel Rho Err     =  3.24400522e-06
+! Using BROYDEN3 mixing 1th
+!!! Time for pbexsrV-CuPy is  0.0611 s
+!!! Time for getVxc is  0.0727 s
+Total Energy    = -126.1215652064437
+
+***********************************
+SCF iter 2
+eigtol =  2.8903e-09
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0958 s
+Rel Rho Err     =  3.18526263e-06
+! Using BROYDEN3 mixing 2th
+!!! Time for pbexsrV-CuPy is  0.0610 s
+!!! Time for getVxc is  0.0733 s
+Total Energy    = -126.1216480630673
+
+***********************************
+SCF iter 3
+eigtol =  2.8903e-09
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0897 s
+Rel Rho Err     =  7.22650557e-07
+! Using BROYDEN3 mixing 3th
+!!! Time for pbexsrV-CuPy is  0.0613 s
+!!! Time for getVxc is  0.0738 s
+Total Energy    = -126.1216443970197
+
+***********************************
+SCF iter 4
+eigtol =  2.8903e-09
+The 1th try
+!!! Time for DAVIDSON_QE_GPU is 0.0593 s
+Rel Rho Err     =  8.33072229e-08
+! Using BROYDEN3 mixing 4th
+!!! Time for pbexsrV-CuPy is  0.0610 s
+!!! Time for getVxc is  0.0733 s
+Total Energy    = -126.1216476935809
+
+Convergence is reached in 4 steps!
+
+!!! NUM_THREADS for numpy/scipy/pyfftw : 1
+
+!!! Time for scfinit is  0.1257 s  12.2817 %
+
+!!! Time for getEewald is  0.0197 s  1.9215 %
+
+!!! Time for getVxc is  0.3662 s  35.7791 %
+
+!!! Time for dot in kseigs is  0.0314 s  3.0685 %
+
+!!! Time for fft/ifft is  0.1961 s  19.1566 %
+
+!!! Time for kseigs[DAVIDSON_QE_GPU] is  0.3739 s  36.5382 %
+
+!!! Time for kseigs[DAVIDSON_QE_GPU] each step is  0.0935 s 
+
+!!! Time for scf0 is  1.0234 s
+
+!!! Cputime for scf0 is  1.0210 s
+
+Etot           [Hartree] = -1.2612164769358e+02
+Entropy        [Hartree] =  0.0000000000000e+00
+Ekin           [Hartree] =  1.5606431338598e+00
+Eewald         [Hartree] = -1.3437469420779e+02
+Ealphat        [Hartree] =  0.0000000000000e+00
+Ecor           [Hartree] =  2.2842804640614e+01
+Ehart          [Hartree] =  9.0850120725953e+00
+Exc            [Hartree] = -3.1999533993213e+01
+Eone-electron  [Hartree] =  2.4403447774474e+01
+-----------------------------------------------
+||HX-XD||_F              =  1.7009134237409e-04
+Etot                [Ry] = -2.5224329538716e+02
+Entropy             [Ry] =  0.0000000000000e+00
+Ekin                [Ry] =  3.1212862677197e+00
+Eewald              [Ry] = -2.6874938841557e+02
+Ealphat             [Ry] =  0.0000000000000e+00
+Ecor                [Ry] =  4.5685609281227e+01
+Ehart               [Ry] =  1.8170024145191e+01
+Exc                 [Ry] = -6.3999067986427e+01
+Eone-electron       [Ry] =  4.8806895548947e+01
+
+Memory monitoring for scf_inner end ...
+Current CPU used :   706.21 MB
+Current GPU used :   194.98 MB
+Total GPU used   :   202.15 MB
+
+Max GPU usage for scf_inner/scf_outer is   729.00 MB
+
+!!! Time for constructing ACE operator is  1.2430 s
+
+!!! Time for 3th scf_outer is  2.2712 s
+-----------------------------------------------
+Additional hybrid functional information ...
+Etot           [Hartree] = -1.2612232798942e+02
+Efock          [Hartree] = -6.7648009561907e+00
+Etot                [Ry] = -2.5224465597884e+02
+Efock               [Ry] = -1.3529601912381e+01
+dfock                    =  5.2508411130248e-06
+
+HSE Convergence is reached in 3 steps!
+
+!!! Time for getVxc is  1.4688 s  12.0551 %
+
+!!! Time for dot in kseigs is  0.2760 s  2.2652 %
+
+!!! Time for fft/ifft is  4.9346 s  40.4992 %
+
+!!! Time for Vexx is  4.9674 s  40.7684 %
+
+!!! Time for kseigs[DAVIDSON_QE_GPU] is  3.5645 s  29.2545 %
+
+!!! Time for Hybrid SCF calculation is  12.1844 s
+
+!!! Cputime for Hybrid SCF calculation is  11.7383 s
+
+Etot           [Hartree] = -1.2612232798942e+02
+Efock          [Hartree] = -6.7648009561907e+00
+Etot                [Ry] = -2.5224465597884e+02
+Efock               [Ry] = -1.3529601912381e+01
+Max GPU usage for scf_outer/scf_inner is   729.00 MB
